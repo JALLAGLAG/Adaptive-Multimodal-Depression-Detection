@@ -1,21 +1,74 @@
 # Adaptive Multimodal Depression Detection
 
-**Repository author:** Achraf Jallaglag — Sidi Mohamed Ben Abdellah University, Fez, Morocco.
+## Authors
 
-Version 0.1.0 — preliminary research reimplementation of *An Adaptive Multimodal Deep Learning Framework for Depression Detection via Modality-Level Attention Fusion*. Not the original experimental source code; not validated against the manuscript results. Research only, not a clinical diagnostic tool.
+- Achraf Jallaglag
+- My Abdelouahed Sabri
+- Ali Yahyaouy
+- Abdellah Aarab
 
-## Setup
+## Overview
 
-Python 3.10+ recommended. `pip install -r requirements.txt` then `python smoke_test.py`.
+This repository provides a preliminary implementation of the research framework described in:
 
-## Data
+**An Adaptive Multimodal Deep Learning Framework for Depression Detection via Modality-Level Attention Fusion**
 
-Request DAIC-WOZ and E-DAIC access from https://dcapswoz.ict.usc.edu/. Follow the applicable agreements. No data, trained weights or participant predictions are included. Do not upload these materials to GitHub.
+The proposed framework integrates four complementary modalities through an adaptive attention-based fusion mechanism for depression detection.
 
-Prepare an authorized local NPZ file with one row per participant: `participant_id` (unique strings), `phq8` (numeric), `split` (train/val/test strings), `audio` (N,S,T,79), `visual` (N,Tv,D), `behavioral` (N,198), `text` (N,768), optionally `visual2` (N,Tv,D2) for E-DAIC. Use fixed-length sequences; padding/masking and raw dataset CSV mapping must be finalized locally. Use participant partitions before segmentation. Feature helpers are in preprocessing.py. Behavioral pooling assumes 33 selected descriptors; confirm the original selection and statistics. Fit behavioral normalization on training data only.
+## Model Architecture
 
-Run `python train.py /private/path/features.npz --mode attention --seed 42`. Alternatives: `--mode early`, `--mode late`, or `--modalities 3` (text only). Repeat with seeds 42, 123, 2024, 3407, 999. Outputs are aggregate metrics only. Threshold selected on validation and fixed for test.
+- **Audio:** Acoustic feature extraction and BiLSTM encoding.
+- **Visual:** VGG16, DenseNet201, dual-backbone attention, and BiLSTM encoding.
+- **Behavioral:** Facial Action Units, head pose, and gaze representations.
+- **Textual:** Pre-trained BERT-based representations.
+- **Multimodal Fusion:** Adaptive modality-level attention.
+- **Classification:** Fully connected neural network.
 
-## Before final release
+## Datasets
 
-Verify original feature column mappings, segmentation/padding, pooling, backbone training, loss coefficients, hyperparameters and participant splits. Defaults and architectural details not fully specified in the manuscript are provisional. The cross-dataset protocol (domain-specific supervised visual front ends and frozen transfer components) is not implemented in this initial version. No claim of reproducing published scores is made. Confirm authorship and licensing before public release.
+The framework is designed for the following benchmark datasets:
+
+- DAIC-WOZ
+- Extended DAIC (E-DAIC)
+
+Both datasets are available to the scientific community upon formal request through the official University of Southern California platform:
+
+https://dcapswoz.ict.usc.edu/
+
+Access is subject to the respective data-use and confidentiality agreements.
+
+## Installation
+
+Python 3.10 or later is recommended.
+
+`pip install -r requirements.txt`
+
+## Model Verification
+
+`python smoke_test.py`
+
+## Training
+
+Prepare the authorized dataset features locally according to the input specifications.
+
+`python train.py /private/path/features.npz --mode attention --seed 42`
+
+## Reproducibility
+
+The implementation supports attention-based fusion, early fusion, late fusion, and modality ablation experiments.
+
+The recommended random seeds are 42, 123, 2024, 3407, and 999.
+
+## Data and Model Availability
+
+This repository contains implementation code only. Original datasets, trained model weights, and participant-level predictions are not distributed.
+
+## Repository Status
+
+**Version:** 0.1.0
+
+This preliminary research implementation is under development. Dataset-specific preprocessing, experimental configurations, and cross-dataset evaluation procedures remain subject to final verification. Reproduction of the manuscript results has not yet been established.
+
+## Intended Use
+
+This framework is intended exclusively for scientific research and is not a clinical diagnostic tool.
