@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite this repository if you use this software."
+title: "Adaptive Multimodal Depression Detection"
+authors:
+  - family-names: Jallaglag
+    given-names: Achraf
+    affiliation: "Sidi Mohamed Ben Abdellah University, Fez, Morocco"
+version: 0.1.0
+type: software
